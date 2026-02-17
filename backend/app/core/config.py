@@ -12,7 +12,8 @@ try:
         model_config = SettingsConfigDict(env_file=".env")
 except ImportError:
     # Pydantic v1 fallback
-    from pydantic import BaseSettings
+    from pydantic_settings import BaseSettings
+
     
     class Settings(BaseSettings):
         APP_NAME: str = "AI Knowledge Copilot"
